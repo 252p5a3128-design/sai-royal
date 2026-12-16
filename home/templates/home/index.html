@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Vanam Guru Venkata Sai, Python Django Developer.">
+  <title>Vanam Guru Venkata Sai | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="#home">VG<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+  </nav>
+</header>
+
+<main>
+<section class="hero container" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES</p>
+    <h1>Hi, I'm <span>Vanam Guru<br>Venkata Sai.</span></h1>
+    <h2> {{ profile.role|default:"Python Django Developer" }} </h2>
+    <p class="intro">{{ profile.short_bio|default:"I build practical, responsive web applications using Python and Django." }}</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+      {% if profile.resume %}
+        <a class="button button-outline" href="{{ profile.resume.url }}" download>Download resume ↓</a>
+      {% else %}
+        <a class="button button-outline" href="#contact">Resume coming soon ↓</a>
+      {% endif %}
+    </div>
+    <div class="hero-meta"><span>Based in India</span><span class="meta-line"></span><span>{{ profile.education|default:"B.Tech" }}</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div>
+    <div class="photo-frame">
+      {% if profile.profile_photo %}
+        <img src="{{ profile.profile_photo.url }}" alt="Portrait of Vanam Guru Venkata Sai">
+      {% else %}
+        <div class="photo-placeholder"><span>VGVS</span><small>ADD YOUR PHOTO IN ADMIN</small></div>
+      {% endif %}
+    </div>
+    <div class="floating-card"><span class="card-icon">✳</span><div><strong>Python + Django</strong><small>Building for the web</small></div></div>
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  </div>
+</section>
+
+<section class="section container" id="about">
+  <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>A little about <span>me.</span></h2></div>
+  <div class="about-grid">
+    <p class="about-lead">A developer focused on turning ideas into clean, useful digital experiences.</p>
+    <div class="about-detail">
+      <p>{{ profile.short_bio|default:"I am a B.Tech graduate and Python Django Developer interested in building reliable web applications, learning modern technologies, and solving real-world problems through code." }}</p>
+      <div class="facts"><div><small>EDUCATION</small><strong>{{ profile.education|default:"B.Tech" }}</strong></div><div><small>FOCUS</small><strong>Backend & Web Development</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted" id="skills">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">02 / TOOLKIT</p><h2>Tools I work <span>with.</span></h2></div>
+    <div class="skills-grid">
+      <div class="skill-card"><b>01</b><h3>Python</h3><p>Backend logic & programming</p></div>
+      <div class="skill-card"><b>02</b><h3>Django</h3><p>Web applications & APIs</p></div>
+      <div class="skill-card"><b>03</b><h3>HTML / CSS</h3><p>Responsive user interfaces</p></div>
+      <div class="skill-card"><b>04</b><h3>JavaScript</h3><p>Interactive web experiences</p></div>
+      <div class="skill-card"><b>05</b><h3>Bootstrap</h3><p>Responsive UI components</p></div>
+      <div class="skill-card"><b>06</b><h3>SQLite / SQL</h3><p>Data storage & queries</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="projects">
+  <div class="section-heading"><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects & <span>experiments.</span></h2><p class="section-subtitle">A selection of things I've built and explored.</p></div>
+  <div class="projects-grid">
+    {% for project in projects %}
+    <article class="project-card">
+      <div class="project-top"><span class="project-number">PROJECT / {{ forloop.counter|stringformat:"02d" }}</span><span class="project-arrow">↗</span></div>
+      <h3>{{ project.title }}</h3><p>{{ project.description }}</p>
+      <div class="tags"><span>{{ project.technologies }}</span></div>
+      <div class="project-links">{% if project.project_url %}<a href="{{ project.project_url }}" target="_blank" rel="noopener">Live project ↗</a>{% endif %}{% if project.source_url %}<a href="{{ project.source_url }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}</div>
+    </article>
+    {% empty %}
+    <article class="project-card project-empty"><div class="project-top"><span class="project-number">YOUR NEXT PROJECT</span><span class="project-arrow">✳</span></div><h3>Something great starts here.</h3><p>Add your projects through the Django admin panel. Include a title, description, technologies and project links.</p><span class="empty-note">PROJECTS WILL APPEAR HERE</span></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container contact-grid">
+    <div><p class="eyebrow">04 / GET IN TOUCH</p><h2>Have a project<br>in <span>mind?</span></h2><p class="contact-copy">I'm open to opportunities, collaborations and interesting conversations. Send me a message.</p>
+      {% if profile.email %}<a class="email-link" href="mailto:{{ profile.email }}">{{ profile.email }} ↗</a>{% endif %}
+      <div class="social-links">{% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}{% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}</div>
+    </div>
+    <form class="contact-form" method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      {% if messages %}{% for message in messages %}<p class="form-message">{{ message }}</p>{% endfor %}{% endif %}
+      <label for="{{ contact_form.name.id_for_label }}">Your name</label>{{ contact_form.name }}
+      <label for="{{ contact_form.email.id_for_label }}">Email address</label>{{ contact_form.email }}
+      <label for="{{ contact_form.subject.id_for_label }}">Subject</label>{{ contact_form.subject }}
+      <label for="{{ contact_form.message.id_for_label }}">Message</label>{{ contact_form.message }}
+      <button class="button button-primary submit-button" type="submit">Send message <span>↗</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="#home">VG<span>.</span></a><p>Designed & built with Django · © {% now "Y" %} Vanam Guru Venkata Sai</p><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
